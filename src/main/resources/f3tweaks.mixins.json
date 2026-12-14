@@ -2,7 +2,7 @@
 	"required": true,
 	"package": "com.example.f3tweaks.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"client": ["DebugGroupContentsMixin"],
+	"client": ["CreativeModeInventoryScreenMixin", "DebugGroupContentsMixin"],
 	"injectors": {
 		"defaultRequire": 1
 	}

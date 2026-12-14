@@ -15,6 +15,7 @@ public class Config {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	public boolean hideHelp = false;
+	public boolean hotbarKeysInSearch = false;
 
 	private static Config instance = new Config();
 

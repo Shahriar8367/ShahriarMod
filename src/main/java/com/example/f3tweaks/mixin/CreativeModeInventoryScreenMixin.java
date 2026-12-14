@@ -1,0 +1,55 @@
+package com.example.f3tweaks.mixin;
+
+import com.example.f3tweaks.Config;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.CreativeModeTab;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** Lets letter hotbar keys (X, Z, ...) work on a hovered item in the creative search tab. */
+@Mixin(CreativeModeInventoryScreen.class)
+public abstract class CreativeModeInventoryScreenMixin
+		extends AbstractContainerScreen<CreativeModeInventoryScreen.ItemPickerMenu> {
+	@Shadow
+	private static CreativeModeTab selectedTab;
+
+	@Shadow
+	private boolean ignoreTextInput;
+
+	// Required by Java only. Mixin never calls this.
+	private CreativeModeInventoryScreenMixin(CreativeModeInventoryScreen.ItemPickerMenu menu,
+			Inventory inventory, Component title) {
+		super(menu, inventory, title);
+	}
+
+	@Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
+	private void f3tweaks$hotbarKeysInSearch(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+		if (!Config.get().hotbarKeysInSearch || selectedTab.getType() != CreativeModeTab.Type.SEARCH) {
+			return;
+		}
+
+		var hovered = this.getFocusedSlotWidget();
+
+		// Not over an item: let the game type into the search bar.
+		if (hovered == null || !hovered.slot().hasItem()) {
+			return;
+		}
+
+		for (KeyMapping hotbarKey : this.minecraft.options.keyHotbarSlots) {
+			// checkHotbarKeyPressed does the same move the number keys do.
+			if (hotbarKey.matches(event) && this.checkHotbarKeyPressed(event)) {
+				this.ignoreTextInput = true; // don't also type the letter
+				cir.setReturnValue(true);
+				return;
+			}
+		}
+	}
+}
