@@ -7,4 +7,4 @@ Upload these files to a repository, open the **Actions** tab, and download the `
 
 ## Build locally
 Install JDK 25, then run `gradlew build` (Windows) or `./gradlew build` (macOS/Linux).
-The mod is `build/libs/f3tweaks-1.1.0.jar`.
+The mod is `build/libs/f3tweaks-1.1.1.jar`.
