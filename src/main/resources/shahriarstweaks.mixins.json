@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.shahriar.tweaks.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CreativeModeInventoryScreenMixin",
+		"DebugGroupContentsMixin",
+		"KeyboardHandlerMixin",
+		"ScreenshotMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

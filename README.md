@@ -1,10 +1,11 @@
-# F3 Tweaks (Minecraft 26.4, Fabric)
+# Shahriar's Tweaks (Minecraft 26.4, Fabric)
 
-Press **F7** to open the config screen. The key can be changed in Options > Controls > Key Binds.
+Client-side only. Press **F7** to open the config screen (rebind it in Options > Controls > Key Binds).
+Every feature is off until you switch it on.
 
-## Build on GitHub
-Upload these files to a repository, open the **Actions** tab, and download the `f3tweaks-mod` artifact.
+- Hide the F3 Help box
+- Hotbar keys (X, Z, ...) work on a hovered item in the creative search tab
+- [COPY] [OPEN FOLDER] [DELETE] buttons after a screenshot
 
-## Build locally
-Install JDK 25, then run `gradlew build` (Windows) or `./gradlew build` (macOS/Linux).
-The mod is `build/libs/f3tweaks-1.1.2.jar`.
+Build: push to GitHub and download the artifact from the Actions tab, or run `./gradlew build`
+(JDK 25). The jar is `build/libs/shahriars-tweaks-1.2.0.jar`. Requires Fabric API.

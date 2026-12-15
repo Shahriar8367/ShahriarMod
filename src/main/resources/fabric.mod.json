@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "shahriarstweaks",
+	"version": "${version}",
+	"name": "Shahriar's Tweaks",
+	"description": "Small client-side quality-of-life tweaks and bug fixes. Press F7 in game to configure.",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.shahriar.tweaks.TweaksClient"]
+	},
+	"mixins": ["shahriarstweaks.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
